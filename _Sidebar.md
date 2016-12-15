@@ -5,7 +5,7 @@
 - [[CSS Selectors]]
 - [[CSS Layouts]]
 - [[CSS Transitions and Transforms]]
-- [[SVG Animations]
+- [[SVG Animations]]
 
 ### Flexbox
 - [[Flexbox Layout Basics]]
