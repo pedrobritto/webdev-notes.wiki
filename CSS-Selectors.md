@@ -1,5 +1,3 @@
-# CSS Selectors
-
 ### Seletores de atributo
 ``` css
 input[type="text"] { } /* seleciona todas as inputs com type="text" */
