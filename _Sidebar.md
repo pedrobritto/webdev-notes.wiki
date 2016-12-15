@@ -1,8 +1,12 @@
-[**Home**](https://github.com/pedrobritto/webdev-notes/wiki)
+## CSS
+### Basics
 
-##### Pt. I - Frontend
+[[CSS Basics]]
 
-#### CSS
-- [CSS Basics](https://github.com/pedrobritto/webdev-notes/wiki/CSS-Basics)
-- [CSS Selectors](https://github.com/pedrobritto/webdev-notes/wiki/CSS-Selectors)
-- [CSS Layouts](https://github.com/pedrobritto/webdev-notes/wiki/CSS-Layouts)
+[[CSS selectors]]
+
+[[CSS Layouts]]
+
+### Flexbox
+
+### Preprocessors
