@@ -1,5 +1,3 @@
-# Webdev Notes
-
 ### Table of contents
 
 ## Part I - Frontend Development
