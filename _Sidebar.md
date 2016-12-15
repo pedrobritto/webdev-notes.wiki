@@ -1,11 +1,9 @@
 ## CSS
 ### Basics
 
-[[CSS Basics]]
-
-[[CSS selectors]]
-
-[[CSS Layouts]]
+- [[CSS Basics]]
+- [[CSS selectors]]
+- [[CSS Layouts]]
 
 ### Flexbox
 
