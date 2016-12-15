@@ -15,3 +15,6 @@
 
 ## HTML
 Coming soon
+
+## Performance Optimizations
+- [[Frontend Performance Optimization]]
