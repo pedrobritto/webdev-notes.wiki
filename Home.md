@@ -12,7 +12,7 @@ I'm moving the notes to the wiki instead of filling this repository's code secti
 #### Basics
 - [**CSS basics**](https://github.com/pedrobritto/webdev-notes/wiki/CSS-Basics)
 - [**CSS selectors**](https://github.com/pedrobritto/webdev-notes/wiki/CSS-Selectors)
-- [**CSS Layouts**](https://github.com/pedrobritto/webdev-notes/wiki/CSS-Layouts)
+- [**CSS layouts**](https://github.com/pedrobritto/webdev-notes/wiki/CSS-Layouts)
 - CSS transitions and transforms
 - SVG animations with CSS
 
