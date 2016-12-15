@@ -1,1 +1,1 @@
-Hope this helps!
+This is the footer. Wow.
