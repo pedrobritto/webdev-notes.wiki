@@ -1,5 +1,3 @@
-# CSS basics
-
 ### A CSS Rule
 
 ``` css
