@@ -8,14 +8,14 @@ I'm moving the notes to the wiki instead of filling this repository's code secti
 ## Part I - Frontend Development
 ### CSS
 #### Basics
-- CSS Basics
-- CSS Selectors
+- [**CSS basics**](https://github.com/pedrobritto/webdev-notes/wiki/CSS-Basics)
+- [**CSS selectors**](https://github.com/pedrobritto/webdev-notes/wiki/CSS-Selectors)
 - CSS Layouts
-- CSS Transitions and Transforms
-- SVG Animations with CSS
+- CSS transitions and transforms
+- SVG animations with CSS
 
 #### Flexbox
-- Flexbox Layout
+- Flexbox layout basics
 
 #### Preprocessors
 - Intro to SCSS
@@ -24,6 +24,6 @@ I'm moving the notes to the wiki instead of filling this repository's code secti
 Coming soon.
 
 ### Frontend Performance Optimization
-Coming soon.
+- Frontend optimization guidelines
 
 ## Part II - Backend Development
