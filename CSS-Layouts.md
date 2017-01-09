@@ -38,6 +38,20 @@ Para mais detalhes, [confira a explicação da MDN sobre isso](https://developer
 ### Criando um header full-width e conteúdo centralizado
 Essa é fácil. Basta adicionar um `wrapper` ou `container` em volta do conteúdo do site, menos no header.
 
+Usando a classe `.container` do exemplo anterior:
+
+``` html
+<header>
+  <div class="container">
+    <!-- Elementos do header -->
+  </div>
+</header>
+
+<div class="container">
+  <!-- Restante do conteúdo do site -->
+</div>
+```
+
 ### Mobile First - Para mais paz de espírito
 A ideia todo do mobile first é desenvolver o site pensando primeiro nos dispositivos móveis. Isso porque:
 
