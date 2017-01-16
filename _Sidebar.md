@@ -14,7 +14,7 @@
 - [[Intro to Sass/SCSS]]
 
 ## HTML
-Coming soon
+- [[HTML - Formulários]]
 
 ## Performance Optimization
 - [[Frontend Performance Optimization Guidelines]]
