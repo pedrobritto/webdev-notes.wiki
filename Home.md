@@ -1,6 +1,4 @@
-### Pedro Britto's Web Development Notes
-Hey there! These are my personal notes I am taking while learning about web development, mainly for my furute reference in the future. This has already helped a lot.
+### Notas pessoais sobre desenvolvimento web
+Essas são minhas notas pessoais que tenho feito enquanto estudo sobre desenvolvimento web, principalmente para minha própria referência futura e dicas para rápida recapitulação.
 
-I'm moving the notes to the wiki instead of filling this repository's code section with several`.md` files. Anyways, I hope this can help someone.
-
-*PS. I know the language is mixed up. I'll fix it soon*
+Fique à vontade para navegar por elas.
