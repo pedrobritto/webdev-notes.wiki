@@ -1,5 +1,5 @@
 ## CSS
-### Basics
+### O Básico
 
 - [[CSS Basics]]
 - [[CSS Selectors]]
@@ -7,10 +7,15 @@
 - [[CSS Transitions and Transforms]]
 - [[SVG Animations]]
 
+### Grids
+- [[Criando Grids Responsivas]]
+- [[Grids CSS (Flexbox)]]
+- [[Grids CSS (Float)]]
+
 ### Flexbox
 - [[Flexbox Layout Basics]]
 
-### Preprocessors
+### Pre-processadores
 - [[Intro to Sass/SCSS]]
 
 ## HTML
