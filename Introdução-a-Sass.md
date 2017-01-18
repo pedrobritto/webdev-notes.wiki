@@ -11,22 +11,22 @@ Partials devem começar com `_`, o que indica ao preprocessador que o arquivo n�
 ## Exemplo de estrutura
 
 ```
-▾ scss
-  main.scss
-  ▾ components
-      _buttons.scss
-      _icons.scss
-      _typography.scss
-      _index.scss
-  ▾ layout
-      _header.scss
-      _footer.scss
-      _containers.scss
-      _columns.scss
-      _index.scss
-  ▾ base
-      _base.scss
-      _index.scss
+|- scss
+|- main.scss
+   |- components
+      |- _buttons.scss
+      |- _icons.scss
+      |- _typography.scss
+      |- _index.scss
+   |- layout
+      |- _header.scss
+      |- _footer.scss
+      |- _containers.scss
+      |- _columns.scss
+      |- _index.scss
+   |- base
+      |- _base.scss
+      |- _index.scss
 ```
 
 Arquivos do tipo `<folder>/_index.scss` dentro de cada pasta possuem uma série de `@import` quem devem importar para si todos os arquivos dentro de cada uma de suas pastas.
@@ -91,7 +91,9 @@ Pode-se copiar uma regra inteira e utiliza-la da seguinte forma:
 
 O `&::after` significa que a regra `%clearfix` será aplicada no pseudo-elemento `::after` do elemento que conter o `@extend %clearfix`, sendo assim um tipo de placeholder.
 
-**Importante:** Para os Extends funcionarem é preciso defini-los dentro do arquivo `_index.scss` da pasta onde eles se encontram através de um `@import ''`.
+Ou seja, se esse `extend for aplicado
+
+**Importante:** Para os Extends funcionarem é preciso defini-los dentro do arquivo `_index.scss` da pasta onde eles se encontram através de um `@import ''`, de preferência no final da lista para evitar problemas de especificidade.
 
 ## Nesting
 
