@@ -1,3 +1,5 @@
+- [Documentação Oficial - Sass Lang](http://www.sass-lang.com/documentation/file.SASS_REFERENCE.html)
+
 ## Partials
 
 - [Sass Partials](http://www.sass-lang.com/guide#topic-4)
@@ -127,7 +129,7 @@ Saída:
 .main-heading { ... }
 .main-title { ... }
 ```
-Note que fazendo nesting com `&` ocorre apenas uma substituição de termos e não há uma "encadeamento" de seletores. 
+Note que fazendo nesting com `&` ocorre apenas uma substituição de termos e não há uma "encadeamento" de seletores.
 
 Ou ainda:
 ``` scss
@@ -170,6 +172,13 @@ $river-bed      : #48525c;
 $yellow-orange  : #ffa949;
 
 // Functional color variables
+
+$color-prim         : $yellow-orange;
+$color-sec          : $river-bed;
+
+$color-text-light   : $white;
+$color-text-base    : $grey;
+$color-text-dark    : $river-bed;
 
 $color-border-light : lighten($grey, 35%);
 $color-border-dark  : $yellow-orange;
@@ -224,16 +233,82 @@ p.foo {
 }
 ```
 
+### Variáveis ou Extends?
+
+Ambos substituem valores e ajudam na manutenção do código, mas cada um tem seu uso.
+
+Use **variáveis** se você precisar reutilizar um **valor** específico. Por exemplo, você terá vários elementos e classes com `border-radius` de `4px` e você quer que ele seja consistente. Você pode criar uma variável como `$border-radius-main` com o valor desejado e então reutilizar onde precisar.
+
+Seria algo como:
+``` scss
+$border-radius-main: 4px;
+
+.button {
+  border-radius: $border-radius-main;
+}
+
+.another-class {
+  border-radius: $border-radius-main;
+}
+```
+
+O resultado é:
+
+``` css
+.button {
+  border-radius: 4px;
+}
+
+.another-class {
+  border-radius: 4px;
+}
+```
+
+Use **extends** se você precisar reutilizar mais de uma **declaração** em elementos e classes que compartilhem declarações iguais. Por exemplo:
+
+``` scss
+%icon {
+  transition: background-color ease .2s;
+  margin: 0 .5em;
+}
+
+.error-icon {
+  @extend %icon;
+  background-color: red;
+}
+
+.info-icon {
+  @extend %icon;
+  background-color: green;
+}
+```
+
+O resultado é:
+``` css
+.error-icon, .info-icon {
+  transition: background-color ease .2s;
+  margin: 0 .5em;
+}
+
+.error-icon {
+  background-color: red;
+}
+
+.info-icon {
+  background-color: green;
+}
+```
+
 ## Mixins
 
 - [Sass Guide](http://www.sass-lang.com/guide#topic-6)
 - [Sass Docs](http://www.sass-lang.com/documentation/file.SASS_REFERENCE.html#mixins)
-- [When to use @extend; when to use a mixin](http://csswizardry.com/2014/11/when-to-use-extend-when-to-use-a-mixin/)
-- [Smarter Sass Mixins with Null](http://blog.teamtreehouse.com/smarter-sass-mixins-null)
+- [When to use @extend, when to use a mixin](http://csswizardry.com/2014/11/when-to-use-extend-when-to-use-a-mixin/)
+- [Smarter Sass Mixins with `null`](http://blog.teamtreehouse.com/smarter-sass-mixins-null)
 
-Adicionam um nível de abstração bem similar ao de uma função em linguagens de programação.
+Adicionam um nível de abstração bem similar ao de uma **função** em linguagens de programação.
 
-De preferência devem ser estruturados como `base/_mixins.scss` e invocados através de `@include <mixin>()`.
+De preferência devem ser estruturados como `base/_mixins.scss` e invocados através de `@include <mixin>(arg0, arg1, argN)`.
 
 Vamos usar o exemplo da regra `@font-face`
 ``` scss
@@ -249,7 +324,7 @@ Vamos usar o exemplo da regra `@font-face`
 }
 
 // components/_typography.scss
-@include font-face('Abolition Regular', abolition-regular);
+@include font-face('Abolition Regular', 'abolition-regular');
 ```
 
 Isso será compilado como:
@@ -262,12 +337,56 @@ Isso será compilado como:
        url('../fonts/abolition-regular-webfont.ttf') format('truetype');
 }
 ```
+Note como os valores de `$family` e `$file` são "injetados" dentro do mixin. É importante aqui também o uso de interpolação com `#{$variable}` para inserir os valores dentro das strings.
+
+### Mais operações com mixins
+
+Vamos criar um mixin para fazer declarações comuns em seletores de fontes.
+
+``` scss
+@mixin font($size, $l-height: null, $weight: null, $color: null) {
+  font-size: $size;
+  line-height: $l-height;
+  font-weight: $weight;
+  color: $color;
+}
+```
+O valor `null` é adicionado às variáveis de uso opcional pelo Mixin. Ou seja, não declarar nada não causará erros.
+
+Vamos substituir a seguinte regra CSS com o Mixin que acabamos de criar:
+``` scss
+body {
+  color: $color-text-base;
+  margin: 0;
+  font: 1em/1.5 $stack-helvetica;
+}
+
+// Fica assim
+
+body {
+  @include font (1em, 1.5, $color: $color-text-base);
+  margin: 0;
+  font-family: $stack-helvetica;
+}
+```
+
+Note que utilizamos `$color: $color-text-base`. Isso porque quando não queremos declarar uma variável, precisamos dizer quel variável vamos modificar - no caso, a `$color`.
+
+Por isso é preciso dizer explicitamente a que variável vamos atribuir o próximo valor, senão esse valor seria atribuído à variável que foi pulada.
+
+Caso não haja uma quebra de ordem e não se quer utilizar uma variável, basta não utilizar nada. Por exemplo:
+
+``` scss
+h1 {
+  @include font (2.5em, 1.5, normal);
+}
+```
 
 ## Sass e Media Queries
 
 - [Sass e Media Queries](http://www.sass-lang.com/documentation/file.SASS_REFERENCE.html#media)
 
-A dica é utilizar os atributos das Media Queries como variáveis:
+Um bom uso de Sass com Media Queries é utilizar os breakpoints como variáveis:
 
 ``` scss
 $break-small: '(min-width: 769px)';
@@ -279,18 +398,22 @@ $break-small: '(min-width: 769px)';
 
 Pode-se colocar as media queries dentro dos respectivos partials a que pertecem em vez de se criar um partial exclusivo para eles.
 
+Não é possível utilizar `@extend` em Media Queries.
+
 ## Dicas Gerais
 
-Ao escrever uma regra SCSS a ordem das declarações deve ser:
-1. `@extend`
-2. `@include`
-3. Declarações restantes
+- Ao escrever uma regra SCSS a ordem das declarações deve ser:
+  1. `@extend`
+  2. `@include`
+  3. Declarações restantes
 
-Pode-se usar `sass --watch scss:css --style compressed` para gerar CSS minificado, o método ideal de exportação para produção.
+- Pode-se usar `sass --watch scss:css --style compressed` para gerar CSS minificado, o método ideal de exportação para produção.
 
-Não é possível utilizar `@extend` dentro de uma media query.
+- Não é possível utilizar `@extend` dentro de uma media query.
 
-Não é preciso fazer o upload da pasta `scss` para o servidor, já que ele não pode ser lido pelo browser. Para debugging é melhor utilizar o mapa CSS de extensão `.css.map` para fazer debugging via ferramenta de desenvolvedor de um browser.
+- Não é preciso fazer o upload da pasta `scss` para o servidor, já que ele não pode ser lido pelo browser.
+
+- Para debugging é melhor utilizar o mapa CSS de extensão `.css.map` para fazer debugging via ferramenta de desenvolvedor de um browser.
 
 ### Ferramentas
 
