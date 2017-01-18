@@ -48,7 +48,7 @@ O arquivo final `main.scss`, por sua vez, deve possuir declarações `@import` q
 @import 'base/index';
 ```
 
-Sendo o único arquivo sem `_`, será o único arquivo compilado pelo comando `sass --watch scss:css`.
+Sendo o único arquivo sem `_`, será o único arquivo compilado pelo comando `sass --watch scss:css` ou por  task runners como Gulp.
 
 
 ## Extends (placeholders)
@@ -77,6 +77,8 @@ E então utilizá-lo onde for necessário.
 
 Assim todas as declarações (par propriedade-valor) da regra `%placeholder` serão aplicadas em `.primary-content`.
 
+Se o extend for utilizado em mais de uma classe, será criado um conjunto de regras que seleciona todas as classes que contém o extend, onde o conteúdo dele é aplicado a elas.
+
 Pode-se copiar uma regra inteira e utiliza-la da seguinte forma:
 
 ``` scss
@@ -91,7 +93,17 @@ Pode-se copiar uma regra inteira e utiliza-la da seguinte forma:
 
 O `&::after` significa que a regra `%clearfix` será aplicada no pseudo-elemento `::after` do elemento que conter o `@extend %clearfix`, sendo assim um tipo de placeholder.
 
-Ou seja, se esse `extend for aplicado
+Ou seja, se esse `extend` for aplicado na classe `.primary-content`, por exemplo, o css de saída será:
+
+``` css
+.primary-content {
+ /* Other rules */
+}
+
+.primary-content::after {
+ /* Extend rules */
+}
+```
 
 **Importante:** Para os Extends funcionarem é preciso defini-los dentro do arquivo `_index.scss` da pasta onde eles se encontram através de um `@import ''`, de preferência no final da lista para evitar problemas de especificidade.
 
@@ -115,6 +127,7 @@ Saída:
 .main-heading { ... }
 .main-title { ... }
 ```
+Note que fazendo nesting com `&` ocorre apenas uma substituição de termos e não há uma "encadeamento" de seletores. 
 
 Ou ainda:
 ``` scss
@@ -131,6 +144,7 @@ Saída:
 .main-nav li { ... + ... }
 .main-nav a { ... + ... }
 ```
+Nesse caso há um encadeamento de seletores.
 
 ## Variáveis
 
