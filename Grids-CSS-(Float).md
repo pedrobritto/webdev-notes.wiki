@@ -5,30 +5,37 @@
 ### Estrutura HTML
 ``` html
 <div class="row">
-  <div class="col -sz-x">Item</div>
-  <div class="col -sz-x">Item</div>
-  <div class="col -sz-x">Item</div>
+  <div class="col -size-x">Item</div>
+  <div class="col -size-x">Item</div>
+  <div class="col -size-x">Item</div>
 </div>
 
-<!-- Onde sz refere à media query e x ao tamanho do div em colunas -->
+<!-- Onde size refere à media query e x ao tamanho do div em colunas -->
 ```
-### Estrutura CSS
+### Estrutura CSS (com SCSS)
 ``` scss
 .row {
-  margin-left: calc(-$gutter / 2);
-  margin-right: calc(-$gutter / 2);
-  // O gutter aqui é NEGATIVO
+  margin-left: calc(-#{$gutter} / 2);
+  margin-right: calc(-#{$gutter} / 2);
+  // gutter NEGATIVO
 }
 
 .col {
-  margin-left: calc($gutter / 2);
-  margin-right: calc($gutter / 2);
   float: left;
+  margin-left: calc(#{$gutter} / 2);
+  margin-right: calc(#{$gutter} / 2);
+  // gutter POSITIVO
 }
 
-.sz-x {
-  width: calc(x / $maximum-columns * 100% - $gutter);
+// Adicionar Media Queries para cada breakpoint desejado
+@media #{$break-size} {
+  @for $i from 1 through $grid-columns {
+    .col-size-#{$i} {
+      width: calc(#{$i} / #{$grid-columns} * 100% - #{$gutter});
+    }
+  }
 }
+
 
 ```
 
@@ -45,8 +52,10 @@ HTML:
 
 CSS:
 ``` scss
-// gutter: 20px
-// colunas: 6
+// CSS Compilado
+  // gutter: 20px
+  // colunas: 6
+
 .row {
   margin: 0 calc(20px / 2);
 }
@@ -57,16 +66,11 @@ CSS:
   float: left;
 }
 
-.-md.1 { width: calc(1 / 6 * 100% - 20px); }
-
-.-md.2 { width: calc(2 / 6 * 100% - 20px); }
+.-md.1 { width: calc(1 / 12 * 100% - 20px); }
 
 // (...)
 
-.-md.6 { width: calc(6 / 6 * 100% - 20px); }
-
-// Adicionar Media Queries para cada breakpoint desejado.
-
+.-md.12 { width: calc(12 / 12 * 100% - 20px); }
 ```
 
 ## Opção 2: Mais semântico, menos flexível
@@ -93,9 +97,9 @@ Bom, pelo menos pro meu nível de conhecimento atual é bem menos flexível de s
 }
 
 .number-col-grid .grid-item {
-  width: calc((100% - $gutter * $number) / $number);
-  margin-right: calc($gutter / 2);
-  margin-left: calc($gutter / 2);
+  width: calc((100% - #{$gutter} * #{$number}) / #{$number});
+  margin-right: calc(#{$gutter} / 2);
+  margin-left: calc(#{$gutter} / 2);
   float: left;
 }
 ```

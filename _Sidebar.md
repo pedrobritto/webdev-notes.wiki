@@ -1,11 +1,11 @@
 ## CSS
 ### O Básico
 
-- [[CSS Basics]]
-- [[CSS Selectors]]
-- [[CSS Layouts]]
-- [[CSS Transitions and Transforms]]
-- [[SVG Animations]]
+- [[Introdução ao CSS ]]
+- [[Seletores CSS]]
+- [[Layouts CSS]]
+- [[Transitions e Transforms CSS]]
+- [[Animações SVG com CSS]]
 
 ### Grids
 - [[Criando Grids Responsivas]]
@@ -13,13 +13,13 @@
 - [[Grids CSS (Float)]]
 
 ### Flexbox
-- [[Flexbox Layout Basics]]
+- [[Introdução ao Flexbox]]
 
 ### Pre-processadores
-- [[Intro to Sass/SCSS]]
+- [[Introdução a Sass]]
 
 ## HTML
-- [[HTML - Formulários]]
+- [[Formulários HTML]]
 
-## Performance Optimization
-- [[Frontend Performance Optimization Guidelines]]
+## Otimização de Performance
+- [[Guias Gerais de Otimização Frontend]]
