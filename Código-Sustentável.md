@@ -12,3 +12,6 @@
 ### Tecnologia
 6. Saiba utilizar suas ferramentas, não como elas funcionam. Ex: um cozinheiro sabe utilizar uma boa faca, mas não sabe forjar uma -- nem precisa.
 7. Entenda os custos. Não de dinheiro, mas performance ou outras métricas.
+
+## Resumo
+Escreva código pensando nos outros programadores que vão lê-lo, inclusive você mesmo no futuro.
